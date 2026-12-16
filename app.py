@@ -105,6 +105,7 @@ def calc_fine():
 @app.route("/admin/ping")
 def ping():
     host = request.args.get("host", "localhost")
+    # TODO(kaizen): pass the command as a list of arguments, without shell=True.
     out = subprocess.check_output("ping -c 1 " + host, shell=True)
     return out
 
