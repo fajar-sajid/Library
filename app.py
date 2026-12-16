@@ -39,7 +39,7 @@ def search_books():
 @app.route("/books/<book_id>")
 def get_book(book_id):
     row = run_query_one("SELECT * FROM books WHERE id = " + book_id)
-    if row == None:
+    if row is None:
         return jsonify({"error": "not found"}), 404
     return jsonify(dict(row))
 
