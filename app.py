@@ -99,7 +99,7 @@ def download():
 @app.route("/calc")
 def calc_fine():
     expr = request.args.get("expr", "0")
-    return jsonify({"result": eval(expr)})
+    return jsonify({"result": ast.literal_eval(expr)})
 
 
 @app.route("/admin/ping")
